@@ -1,0 +1,48 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.CARD {
+    width: 100vw;      /* full screen width */
+    height: 100vh;     /* full screen height */
+    position: relative;
+    background: #111;
+    border-radius: 0;  /* remove rounding for full screen */
+    overflow: hidden;
+}
+.CARD::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(180deg, #ff00c8, cyan);
+    animation: animate 3s linear infinite;
+}
+
+.CARD::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    background: #141414;
+    border-radius: 15px;
+}
+
+@keyframes animate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.title {
+    position: relative;
+    z-index: 10;        /* makes text appear above pseudo elements */
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
